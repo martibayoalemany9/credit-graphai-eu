@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Graphai credit ratings</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cookies.css">
+</head>
+<body class="landing-body">
+  <header class="app-header">
+    <a class="brand" href="/sign-in.html" aria-label="graphai credit">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9L16 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" opacity="0.5"/>
+        <circle cx="16" cy="8" r="2" fill="currentColor"/>
+      </svg>
+      <div>
+        <div class="wordmark">graphai credit</div>
+        <p>Credit ratings · sign in</p>
+      </div>
+    </a>
+    <div class="auth-slot">
+      <a class="auth-btn outline" href="https://graphai.eu">graphai.eu</a>
+    </div>
+  </header>
+  <main class="sign-in-main">
+    <p class="kicker">credit-ratings.graphai.eu</p>
+    <div class="sign-in-card">
+      <h1>Sign in to open the ratings table</h1>
+      <p>The studio is behind a login wall. Use the Graphai GCP OAuth app (Google account). After Google signs you in, Graphai still has to allowlist the account.</p>
+      <p class="sign-in-error" id="err" hidden></p>
+      <a class="google-btn" id="google" href="/api/auth/google">
+        <svg viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="#fff" d="M17.6 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.66-3.88 2.66-6.62z"/>
+          <path fill="#fff" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.35-1.59-5.06-3.72H.94v2.33A9 9 0 0 0 9 18z"/>
+        </svg>
+        Continue with Google
+      </a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div><strong>GRAPHAI</strong> · Graphai OÜ · Tallinn</div>
+    <div><a href="https://graphai.eu">graphai.eu</a></div>
+  </footer>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search)
+      const next = params.get("next") || "/"
+      const google = document.getElementById("google")
+      google.href = "/api/auth/google?next=" + encodeURIComponent(next)
+      const err = params.get("error")
+      const box = document.getElementById("err")
+      if (!err) return
+      box.hidden = false
+      const copy = {
+        config: "GCP OAuth is not configured (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET).",
+        state: "Sign-in expired. Try Google again.",
+        token: "Google did not issue a token. Check the OAuth client redirect URI.",
+        userinfo: "Could not read the Google profile.",
+        email: "Google did not share a verified email.",
+        access_denied: "Google sign-in was cancelled.",
+      }
+      box.textContent = copy[err] || ("Sign-in failed (" + err + ").")
+    })()
+  </script>
+  <script src="/graphai-consent.js"></script>
+</body>
+</html>

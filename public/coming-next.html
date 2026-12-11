@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request access — Graphai credit ratings</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="landing-body">
+  <header class="app-header">
+    <a class="brand" href="/coming-next.html" aria-label="graphai credit">
+      <div>
+        <div class="wordmark">graphai credit</div>
+        <p>Signed in · not on the allowlist</p>
+      </div>
+    </a>
+    <div class="auth-slot">
+      <a class="auth-btn" href="/api/auth/logout">Sign out</a>
+    </div>
+  </header>
+  <main class="sign-in-main">
+    <div class="sign-in-card">
+      <h1>This Google account is not on the credit-ratings allowlist</h1>
+      <p>You signed in with GCP OAuth. Graphai still has to grant access. Email <a href="mailto:hello@graphai.eu">hello@graphai.eu</a> from the same address.</p>
+      <p class="meta" id="who"></p>
+    </div>
+  </main>
+  <script>
+    fetch("/api/auth/me").then((r) => r.json()).then((d) => {
+      if (d && d.email) document.getElementById("who").textContent = d.email
+    }).catch(function () {})
+  </script>
+</body>
+</html>

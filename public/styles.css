@@ -30,6 +30,21 @@ header.app-header {
   padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .auth-btn.outline { background: var(--ink-foreground); color: var(--ink); }
+.sign-in-main { max-width: 480px; margin: 0 auto; padding: 64px 22px 80px; }
+.sign-in-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 28px 24px;
+}
+.sign-in-card h1 { font-size: 1.8rem; margin: 8px 0 12px; }
+.sign-in-card p { color: var(--muted); line-height: 1.5; }
+.google-btn {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--ink-foreground);
+  border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 650;
+  text-decoration: none; cursor: pointer;
+}
+.google-btn svg { width: 18px; height: 18px; }
+.sign-in-error { color: #9b2c2c; font-weight: 650; }
 .landing { max-width: 1080px; margin: 0 auto; padding: 56px 22px 24px; }
 .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
 .landing h1, .studio-head h1 {
@@ -154,3 +169,61 @@ table.studio tr.co:hover { background: oklch(0.97 0.01 175); }
 }
 .policy-toast strong { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
 .policy-toast p { margin: 0; }
+
+#feature-request { display: grid; gap: 8px; min-width: min(20rem, 100%); margin: 8px 0 0; }
+#feature-request input, #feature-request textarea, #feature-request button {
+  font: inherit; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: inherit;
+}
+#feature-request textarea { min-height: 4.2rem; resize: vertical; }
+#feature-request button { cursor: pointer; font-weight: 650; background: #f4f7f6; color: #142428; border: 0; }
+
+.footer-action-btn {
+  font: inherit; cursor: pointer; background: transparent; color: inherit;
+  border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px;
+  font-size: 13px; font-weight: 650;
+}
+.graphai-dialog {
+  border: 0; border-radius: 16px; padding: 16px;
+  max-width: min(520px, calc(100vw - 24px)); color: #142428; background: #fff;
+}
+.graphai-dialog::backdrop { background: rgba(12, 34, 38, .55); }
+.graphai-dialog-close {
+  float: right; border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer;
+}
+#feature-request { display: grid; gap: 8px; margin-top: 8px; }
+#feature-request input, #feature-request textarea, #feature-request button {
+  font: inherit; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid #d5e0dc; background: #fff; color: #142428;
+}
+#feature-request button[type="submit"] { cursor: pointer; font-weight: 650; background: #142428; color: #f4f7f6; border: 0; }
+
+#feature-request-dialog.graphai-dialog {
+  width: min(1560px, calc(100vw - 32px));
+  max-width: min(1560px, calc(100vw - 32px));
+  height: min(960px, calc(100vh - 32px));
+  min-height: min(720px, calc(100vh - 32px));
+  max-height: calc(100vh - 24px);
+  padding: 28px 32px;
+  box-sizing: border-box;
+}
+#feature-request-dialog #feature-request {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  height: calc(100% - 2.5rem);
+  min-height: 0;
+  min-width: 0;
+  margin-top: 12px;
+}
+#feature-request-dialog #feature-request input,
+#feature-request-dialog #feature-request textarea,
+#feature-request-dialog #feature-request button {
+  font-size: 1.05rem;
+  padding: 12px 14px;
+}
+#feature-request-dialog #feature-request textarea {
+  min-height: 24rem;
+  height: 100%;
+  resize: vertical;
+}
