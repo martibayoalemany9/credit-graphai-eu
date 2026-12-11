@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/oauth.test.js",
     "test:e2e": "playwright test",
     "test:e2e:install": "npx playwright install chromium"
   },

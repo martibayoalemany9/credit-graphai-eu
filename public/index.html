@@ -13,7 +13,7 @@
 </head>
 <body class="landing-body mode-gallery">
   <header class="app-header">
-    <a class="brand" href="https://graphai.eu" aria-label="Graphai home">
+    <a class="brand" href="https://credit.graphai.eu" aria-label="graphai credit">
       <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9L16 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" opacity="0.5"/>
         <path d="M10.5 21 16 12l6 6M16 12v-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -23,11 +23,13 @@
         <circle cx="16" cy="12" r="1.5" fill="currentColor"/>
       </svg>
       <div>
-        <div class="wordmark">GRAPHAI</div>
+        <div class="wordmark">graphai credit</div>
         <p>Credit ratings · credit-ratings.graphai.eu</p>
       </div>
     </a>
     <div class="auth-slot">
+      <span class="auth-btn" id="who" hidden></span>
+      <a class="auth-btn" href="/api/auth/logout">Sign out</a>
       <a class="auth-btn" href="https://credit-search.graphai.eu">Credit search</a>
       <a class="auth-btn" href="https://jobs.graphai.eu">Jobs</a>
       <a class="auth-btn outline" href="https://graphai.eu">graphai.eu</a>
@@ -89,10 +91,25 @@
       <a href="https://graphai.eu/imprint">Imprint</a> ·
       <a href="https://credit-search.graphai.eu">credit-search</a> ·
       <a href="https://video.graphai.eu">video</a> ·
-      <a href="https://jobs.graphai.eu">jobs</a>
+      <a href="https://jobs.graphai.eu">jobs</a> ·
     </div>
-  </footer>
+<button type="button" class="footer-action-btn" data-open-dialog="problem-report-dialog">bug report</button>
+<dialog id="problem-report-dialog" class="graphai-dialog">
+  <form method="dialog"><button class="graphai-dialog-close" type="submit" aria-label="Close">×</button></form>
+  <div data-fc-key="c1010d82" style="max-width:500px;height:510.5px"></div>
+</dialog>
+</footer>
   <script src="/studio.js"></script>
-  <script src="/cookies.js"></script>
+  <script src="/graphai-consent.js"></script>
+<script src="/footer-dialogs.js"></script>
+  <script>
+    fetch("/api/auth/me").then(function (r) { return r.json() }).then(function (d) {
+      if (!d || !d.email) return
+      var el = document.getElementById("who")
+      if (!el) return
+      el.hidden = false
+      el.textContent = d.email
+    }).catch(function () {})
+  </script>
 </body>
 </html>
